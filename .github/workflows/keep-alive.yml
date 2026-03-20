@@ -1,0 +1,15 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"   # every 12 hours
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Supabase Storage File
+        run: |
+          curl -I "https://ypzjvfkrpnlqonkxsoci.supabase.co/storage/v1/object/public/portfolio-assets/Vaibhav_SDE_Resume.pdf"
